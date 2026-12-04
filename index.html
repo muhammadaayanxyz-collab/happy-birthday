@@ -25,7 +25,7 @@
     text-align: center;
   }
 
-  /* Passcode Screen (Optional - set PASSCODE to "" in JS to disable) */
+  /* Passcode Screen */
   #lock-screen {
     position: fixed; inset: 0; background: var(--bg); z-index: 1000;
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
@@ -135,7 +135,7 @@
       <h2>🎙️ Voice Notes For You</h2>
       <div class="memo-item">
         <span class="memo-sender">From Me ❤️</span>
-        <audio controls src="memo1.m4a"></audio>
+        <audio controls src="memo1.mp3"></audio>
       </div>
       <div class="memo-item">
         <span class="memo-sender">From Bestie 🥳</span>
@@ -148,11 +148,11 @@
       <h2>📸 Favorite Memories</h2>
       <div class="gallery">
         <div class="polaroid">
-          <img src="photo1.jpg" alt="Memory 1">
+          <img src="photo1.jpeg" alt="Memory 1">
           <div class="caption">Best day ever!</div>
         </div>
         <div class="polaroid">
-          <img src="photo2.jpg" alt="Memory 2">
+          <img src="photo2.jpeg" alt="Memory 2">
           <div class="caption">Always laughing with you</div>
         </div>
       </div>
@@ -172,10 +172,8 @@ Thank you for bringing so much joy, laughter, and energy into everyone's life. H
   <button id="music-btn" onclick="toggleMusic()" style="display:none;">🎵 Pause Music</button>
 
 <script>
-  // === CUSTOMIZE SETTINGS HERE ===
-  const PASSCODE = "1234"; // Change to "" (empty quotes) to remove the lock screen completely
+  const PASSCODE = "1234";
   const RECIPIENT_NAME = "Alex";
-  // ===============================
 
   document.getElementById("title").innerText = `Happy Birthday, ${RECIPIENT_NAME}! 🎉`;
 
