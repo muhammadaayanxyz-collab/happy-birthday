@@ -110,11 +110,7 @@ Thank you for bringing so much joy, chawwalian, and dhansu tea into everyone's l
     const music = document.getElementById("bg-music");
     const btn = document.getElementById("music-btn");
     music.volume = 1.0;
-    music.play().then(() => {
-      btn.innerText = "🎵 Pause Music";
-    }).catch(() => {
-      btn.innerText = "🎵 Play Music";
-    });
+    music.play().then(() => { btn.innerText = "🎵 Pause Music"; }).catch(() => { btn.innerText = "🎵 Play Music"; });
   }
   function unlockSite() {
     if (document.getElementById("pass-input").value.trim().toLowerCase() === "cold water") {
