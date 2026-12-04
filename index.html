@@ -18,7 +18,7 @@
   @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
   #main-content { display: none; max-width: 650px; margin: 0 auto; padding: 40px 20px 100px; position: relative; z-index: 2; }
   h1 { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
-  .song-dedication { background: #ffe5ec; color: #c9184a; padding: 14px 20px; border-radius: 16px; font-size: 1rem; font-weight: 600; margin-bottom: 12px; line-height: 1.5; }
+  .song-dedication { background: #ffe5ec; color: #c9184a; padding: 16px 20px; border-radius: 16px; font-size: 1rem; font-weight: 600; margin-bottom: 12px; line-height: 1.5; }
   .subtitle { font-size: 1.05rem; opacity: 0.8; margin-bottom: 28px; }
   .card { background: var(--card); border-radius: 24px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
   .card h2 { font-size: 1.3rem; margin-bottom: 15px; color: var(--primary); }
@@ -55,7 +55,10 @@
 
   <div id="main-content">
     <h1 id="title">happy baddayyyy babysis 🎉</h1>
-    <div class="song-dedication">🎶 The background music is the first song I ever sang for you—and you've been my favorite audience ever since.</div>
+    <div class="song-dedication">
+      🎶 The background music is the first song I ever sang for you—and you've been my favorite audience ever since.
+      <audio id="bg-music" controls loop preload="auto" src="song%20(1).mp3" style="margin-top: 12px;"></audio>
+    </div>
     <p class="subtitle">Tap the floating balloons to pop them! 🎈</p>
 
     <div class="card">
@@ -100,7 +103,6 @@ Thank you for bringing so much joy, laughter, and energy into everyone's life. H
     <div class="bottom-note">🎵 Tip: Press "Pause Music" in the bottom right corner while listening to the voice notes!</div>
   </div>
 
-  <audio id="bg-music" loop preload="auto" src="song"></audio>
   <button type="button" id="music-btn" onclick="toggleMusic()" style="display:none;">🎵 Pause Music</button>
 
 <script>
