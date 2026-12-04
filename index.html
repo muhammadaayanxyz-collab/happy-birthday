@@ -12,8 +12,7 @@
   body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; text-align: center; }
   #lock-screen { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
   #lock-screen input { padding: 12px 20px; font-size: 1.2rem; border: 2px solid var(--secondary); border-radius: 12px; margin: 15px 0; text-align: center; outline: none; }
-  .btn { background: var(--primary); color: white; border: none; padding: 12px 28px; font-size: 1rem; font-weight: 600; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3); transition: transform 0.2s; }
-  .btn:active { transform: scale(0.96); }
+  .btn { background: var(--primary); color: white; border: none; padding: 12px 28px; font-size: 1rem; font-weight: 600; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3); }
   #gift-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
   .gift-box { font-size: 6rem; cursor: pointer; animation: bounce 1.5s infinite; user-select: none; margin-bottom: 20px; }
   @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
@@ -44,8 +43,8 @@
   <div id="lock-screen">
     <h2>🔒 Secret Birthday Surprise</h2>
     <p style="margin-top:8px; opacity:0.7;">Enter the secret code to unlock</p>
-    <input type="text" id="pass-input" placeholder="Enter secret code..." onkeydown="if(event.key==='Enter') checkPass()">
-    <button type="button" class="btn" onclick="checkPass()">Unlock</button>
+    <input type="text" id="pass-input" placeholder="Enter secret code..." onkeydown="if(event.key==='Enter') document.getElementById('unlock-btn').click()">
+    <button type="button" id="unlock-btn" class="btn" onclick="unlockSite()">Unlock</button>
     <p id="pass-error" style="color:red; margin-top:10px; display:none;">Wrong code, try again!</p>
   </div>
 
@@ -101,15 +100,24 @@ Thank you for bringing so much joy, laughter, and energy into everyone's life. H
     <div class="bottom-note">🎵 Tip: Press "Pause Music" in the bottom right corner while listening to the voice notes!</div>
   </div>
 
-  <audio id="bg-music" loop src="song.mp3"></audio>
+  <audio id="bg-music" loop preload="auto" src="song"></audio>
   <button type="button" id="music-btn" onclick="toggleMusic()" style="display:none;">🎵 Pause Music</button>
 
 <script>
-  const PASSCODE = "cold water";
-  function checkPass() {
-    const val = document.getElementById("pass-input").value.trim().replace(/\s+/g, " ");
-    if (val.toLowerCase() === PASSCODE.toLowerCase()) {
+  function startMusic() {
+    const music = document.getElementById("bg-music");
+    const btn = document.getElementById("music-btn");
+    music.volume = 1.0;
+    music.play().then(() => {
+      btn.innerText = "🎵 Pause Music";
+    }).catch(() => {
+      btn.innerText = "🎵 Play Music";
+    });
+  }
+  function unlockSite() {
+    if (document.getElementById("pass-input").value.trim().toLowerCase() === "cold water") {
       document.getElementById("lock-screen").style.display = "none";
+      startMusic();
     } else {
       document.getElementById("pass-error").style.display = "block";
     }
@@ -148,8 +156,7 @@ Thank you for bringing so much joy, laughter, and energy into everyone's life. H
     document.getElementById("music-btn").style.display = "block";
     if (typeof confetti === "function") { confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } }); launchConfettiShower(); }
     spawnBalloons(16);
-    const music = document.getElementById("bg-music");
-    music.play().catch(() => { document.getElementById("music-btn").innerText = "🎵 Play Music"; });
+    startMusic();
   }
   function blowCandles() {
     const cake = document.getElementById("cake-emoji");
